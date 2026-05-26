@@ -5,7 +5,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         odbc-mariadb \
     && rm -rf /var/lib/apt/lists/*
 
-RUN printf '[MariaDB ODBC 3.2 Driver]\nDriver=/usr/lib/x86_64-linux-gnu/libmaodbc.so\n' > /etc/odbcinst.ini
+RUN MAODBC=$(find / -name 'libmaodbc.so' 2>/dev/null | head -1) && \
+    printf '[MariaDB ODBC 3.2 Driver]\nDriver=%s\n' "$MAODBC" > /etc/odbcinst.ini && \
+    cat /etc/odbcinst.ini
 
 WORKDIR /app
 
