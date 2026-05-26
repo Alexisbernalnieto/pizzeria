@@ -45,6 +45,9 @@ export default function Register() {
       console.log("RESPUESTA:", data);
 
       if (response.ok) {
+        // Guardar identidad del usuario recién registrado y limpiar bandera de admin
+        localStorage.removeItem("admin");
+        localStorage.setItem("user", email);
         navigate("/dashboard");
       } else {
         alert(data.error || "Error al registrar");

@@ -15,6 +15,10 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    // Limpiar cualquier sesión previa antes de iniciar una nueva
+    localStorage.removeItem("user");
+    localStorage.removeItem("admin");
+
     const ADMIN_EMAIL = "olympia123@gmail.com";
 
     //  ADMIN DIRECTO (sin backend)
