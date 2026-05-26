@@ -1,0 +1,287 @@
+:root {
+  --verde-oscuro: #1B4332;
+  --crema: #F5F0E6;
+  --rojo: #C41E3A;
+  --dorado: #D4A855;
+  --blanco: #FFFFFF;
+  --texto-oscuro: #2D2D2D;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--crema);
+  min-height: 100vh;
+}
+
+/* Bordes Zigzag */
+.zigzag-top,
+.zigzag-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 20px;
+  z-index: 1000;
+}
+
+.zigzag-top {
+  top: 0;
+  background: linear-gradient(135deg, var(--verde-oscuro) 25%, transparent 25%) -20px 0,
+              linear-gradient(225deg, var(--verde-oscuro) 25%, transparent 25%) -20px 0,
+              linear-gradient(315deg, var(--verde-oscuro) 25%, transparent 25%),
+              linear-gradient(45deg, var(--verde-oscuro) 25%, transparent 25%);
+  background-size: 40px 40px;
+  background-color: var(--verde-oscuro);
+}
+
+.zigzag-bottom {
+  bottom: 0;
+  background: linear-gradient(135deg, var(--rojo) 25%, transparent 25%) -20px 0,
+              linear-gradient(225deg, var(--rojo) 25%, transparent 25%) -20px 0,
+              linear-gradient(315deg, var(--rojo) 25%, transparent 25%),
+              linear-gradient(45deg, var(--rojo) 25%, transparent 25%);
+  background-size: 40px 40px;
+  background-color: var(--rojo);
+}
+
+/* Layout */
+.dashboard {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 2px solid var(--verde-oscuro);
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--texto-oscuro);
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--dorado);
+}
+
+/* Hero */
+.hero {
+  background-color: var(--verde-oscuro);
+  border-radius: 20px;
+  padding: 60px 40px;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  color: var(--blanco);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: var(--crema);
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.btn-primary {
+  background-color: var(--dorado);
+  color: var(--verde-oscuro);
+  border: none;
+  padding: 15px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* Pizzas Grid */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--verde-oscuro);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pizzas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.pizza-card {
+  background: var(--blanco);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pizza-img {
+  width: 100%;
+  height: 180px;
+  background-color: var(--crema);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pizza-info {
+  padding: 20px;
+}
+
+.pizza-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--verde-oscuro);
+  margin-bottom: 10px;
+}
+
+.pizza-info .price {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--dorado);
+  margin-bottom: 15px;
+}
+
+.btn-add {
+  width: 100%;
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background-color: var(--rojo);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 30px 0;
+  border-top: 2px solid var(--verde-oscuro);
+  color: var(--texto-oscuro);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 150px;   
+  height: 150px;
+  object-fit: contain;
+}
+
+.btn-logout {
+  background: #8B0000;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-logout:hover {
+  background: #c1121f;
+
+}
+
+/* BOTON PEDIDOS */
+.btn-pedidos {
+  background: #1B4332;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 15px;
+}
+
+
+.modal-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-pedidos {
+  background: white;
+  width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.pedido-card {
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #f8f9fa;
+}
+
+.pedido-card h4 {
+  color: #1B4332;
+  margin-bottom: 10px;
+}
+
+.btn-close-modal {
+  width: 100%;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  background: #1B4332;
+  color: white;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.btn-close-modal:hover {
+  background: #2D6A4F;
+}

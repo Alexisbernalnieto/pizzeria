@@ -1,0 +1,110 @@
+:root {
+  --verde-oscuro: #1B4332;
+  --crema: #F5F0E6;
+  --rojo: #C41E3A;
+  --dorado: #D4A855;
+  --blanco: #FFFFFF;
+  --texto-oscuro: #2D2D2D;
+}
+
+body {
+  background-color: var(--crema);
+  color: var(--texto-oscuro);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+.navbar a {
+  color: var(--dorado);
+}
+
+.navbar a:hover {
+  color: var(--blanco);
+}
+
+/* Tarjetas y contenedores */
+.card, .carrito-container {
+  background-color: var(--blanco);
+  border: 1px solid var(--dorado);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(27, 67, 50, 0.1);
+}
+
+/* Tabla */
+.tabla-carrito th {
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+.tabla-carrito tr:nth-child(even) {
+  background-color: var(--crema);
+}
+
+.tabla-carrito tr:hover {
+  background-color: rgba(212, 168, 85, 0.2);
+}
+
+/* Botones */
+.btn-primary {
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #234E3E;
+}
+
+.btn-secondary {
+  background-color: var(--dorado);
+  color: var(--texto-oscuro);
+  border: none;
+}
+
+.btn-secondary:hover {
+  background-color: #C49A4A;
+}
+
+.btn-danger {
+  background-color: var(--rojo);
+  color: var(--blanco);
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #A31830;
+}
+
+/* Títulos y acentos */
+h1, h2, h3 {
+  color: var(--verde-oscuro);
+}
+
+.precio, .total {
+  color: var(--rojo);
+  font-weight: bold;
+}
+
+.badge {
+  background-color: var(--dorado);
+  color: var(--texto-oscuro);
+}
+
+/* Bordes y separadores */
+hr, .divider {
+  border-color: var(--dorado);
+}
+
+/* Links */
+a {
+  color: var(--verde-oscuro);
+}
+
+a:hover {
+  color: var(--dorado);
+}

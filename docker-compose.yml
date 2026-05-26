@@ -1,0 +1,40 @@
+services:
+  db-server:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: olympia_db
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "3306:3306"
+
+  mi-api-flask:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      - db-server
+    environment:
+      DB_DRIVER: MariaDB ODBC 3.2 Driver
+      DB_SERVER: db-server
+      DB_PORT: "3306"
+      DB_NAME: olympia_db
+      DB_USER: root
+      DB_PASSWORD: rootpassword
+    ports:
+      - "5000:5000"
+
+  mi-sitio-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    depends_on:
+      - mi-api-flask
+    ports:
+      - "80:80"
+
+volumes:
+  db-data:
