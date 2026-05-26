@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./dashboard.css";
+import "./Dashboard.css";
 import logo from "../assets/pizzeria_olympia_logo.png";
 import { API_URL } from "../config";
 

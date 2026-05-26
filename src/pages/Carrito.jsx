@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useRef, useEffect, useState } from "react";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
-import "./carrito.css";
+import "./Carrito.css";
 import { API_URL } from "../config";
 
 export default function Carrito() {

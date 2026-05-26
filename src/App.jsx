@@ -5,8 +5,8 @@ import Login from "./auth/login";
 import Dashboard from "./pages/Dashboard";
 import Menu from "./pages/Menu";
 import Carrito from "./pages/Carrito";
-import Register from "./auth/register";
-import Psw from "./auth/psw";
+import Register from "./auth/Register";
+import Psw from "./auth/Psw";
 import Admin from "./admin/Admin";
 
 export default function App() {
